@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { siteUrl } from "@/data/navigation";
+import { NewYearCard } from "@/components/ui/NewYearCard";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { VisitPing } from "@/components/enquiry/VisitPing";
 import { IntlBanner } from "@/components/international/IntlBanner";
@@ -79,6 +80,7 @@ export default function RootLayout({
         <EnquiryModal />
         <VisitPing />
         <IntlBanner />
+        <NewYearCard />
         <Analytics />
       </body>
     </html>

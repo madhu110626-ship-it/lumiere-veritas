@@ -141,3 +141,8 @@ body {
 /* Private /visitors dashboard: hide the public site chrome (header, footer, floating widgets). */
 body:has(.lv-private) > *:not(main):not(script) { display: none !important; }
 body:has(.lv-private) main > *:not(.lv-private) { display: none !important; }
+
+html.lv-newyear-lock,
+html.lv-newyear-lock body {
+  overflow: hidden !important;
+}

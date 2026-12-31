@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { EnquiryForm } from "./EnquiryForm";
+import { isNewYearPending, NEW_YEAR_CLOSED } from "@/lib/newYear";
 
 export function EnquiryModal() {
   const [open, setOpen] = useState(false);
@@ -14,12 +15,22 @@ export function EnquiryModal() {
   useEffect(() => {
     if (onIntl) return;
     try { if (sessionStorage.getItem("lv_enquiry_shown")) return; } catch {}
-    const t = setTimeout(() => {
-      try { sessionStorage.setItem("lv_enquiry_shown", "1"); } catch {}
-      lastFocus.current = document.activeElement as HTMLElement;
-      setOpen(true);
-    }, 1500);
-    return () => clearTimeout(t);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if (t) clearTimeout(t);
+      t = setTimeout(() => {
+        if (isNewYearPending(window.location.pathname)) return;
+        try { sessionStorage.setItem("lv_enquiry_shown", "1"); } catch {}
+        lastFocus.current = document.activeElement as HTMLElement;
+        setOpen(true);
+      }, 1500);
+    };
+    if (!isNewYearPending(window.location.pathname)) schedule();
+    window.addEventListener(NEW_YEAR_CLOSED, schedule);
+    return () => {
+      if (t) clearTimeout(t);
+      window.removeEventListener(NEW_YEAR_CLOSED, schedule);
+    };
   }, [onIntl]);
 
   useEffect(() => {

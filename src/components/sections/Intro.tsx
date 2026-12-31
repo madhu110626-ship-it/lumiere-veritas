@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { isNewYearPending } from "@/lib/newYear";
 
 const INTRO_KEY = "lv-intro-seen";
 
@@ -13,6 +14,13 @@ export function Intro() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    // The seasonal greeting replaces the opening intro on the first visit.
+    if (isNewYearPending(window.location.pathname)) {
+      try { sessionStorage.setItem(INTRO_KEY, "1"); } catch {}
+      setVisible(false);
+      setPhase("done");
+      return;
+    }
     try {
       if (sessionStorage.getItem(INTRO_KEY) === "1") {
         setVisible(false);
