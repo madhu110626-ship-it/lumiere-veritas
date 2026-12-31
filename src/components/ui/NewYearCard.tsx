@@ -295,6 +295,23 @@ export function NewYearCard() {
 
         <button
           type="button"
+          className={`${styles.music} ${music === "blocked" ? styles.musicPulse : ""}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleMusic();
+          }}
+          aria-label={music === "playing" ? "Mute New Year music" : "Play New Year music"}
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            {music === "playing"
+              ? <path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+              : <path d="m16 9 5 6m0-6-5 6" />}
+          </svg>
+        </button>
+
+        <button
+          type="button"
           className={styles.close}
           aria-label="Close New Year greeting"
           onClick={(e) => {
@@ -324,31 +341,6 @@ export function NewYearCard() {
           <div className={styles.divider} aria-hidden="true"><span /></div>
           <p className={styles.signature}>Lumiere Veritas Media Solutions</p>
 
-          <div className={styles.musicRow}>
-            <button
-              type="button"
-              className={styles.music}
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleMusic();
-              }}
-              aria-label={music === "playing" ? "Mute New Year music" : "Play New Year music"}
-            >
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-                {music === "muted"
-                  ? <path d="m16 9 5 6m0-6-5 6" />
-                  : <path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />}
-              </svg>
-              <span>
-                {music === "playing"
-                  ? "Music playing · Mute"
-                  : music === "muted" || music === "ended"
-                    ? "Play music"
-                    : "Tap for music"}
-              </span>
-            </button>
-          </div>
         </div>
       </div>
     </div>

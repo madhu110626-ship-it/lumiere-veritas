@@ -156,29 +156,29 @@
   line-height: 1.25;
   color: #342820;
 }
-.musicRow {
-  min-height: 44px;
-  margin-top: 22px;
-  display: flex;
-  justify-content: center;
-}
 .music {
+  position: absolute;
+  z-index: 5;
+  top: 19px;
+  left: 19px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(156,116,40,.55);
+  border-radius: 50%;
+  border: 1px solid #c9a45c;
   background: rgba(255,248,238,.85);
-  color: #4f3b25;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  color: #9c7428;
   cursor: pointer;
 }
-.music:hover { background: #fff; border-color: #9c7428; }
+.music:hover { background: #fff; }
+.musicPulse { animation: musicPulse 1.8s ease-in-out infinite; }
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,164,92,.4); }
+  50% { box-shadow: 0 0 0 5px rgba(201,164,92,0); }
+}
 
 .sparkles { z-index: 1; overflow: hidden; color: #bd9344; }
 .sparkles svg {
@@ -254,8 +254,7 @@
   .year { font-size: 76px; }
   .message { margin-top: 8px; }
   .divider { margin: 12px 0; }
-  .musicRow { margin-top: 12px; }
-}
+  }
 @media (max-width: 340px) {
   .card { max-width: 100%; }
   .content { padding-left: 18px; padding-right: 18px; }
@@ -272,4 +271,5 @@
   .decorations { display: none; }
   .sparkles svg, .confetti, .firework i { animation: none; }
   .close { transition: none; }
+  .musicPulse { animation: none; }
 }
